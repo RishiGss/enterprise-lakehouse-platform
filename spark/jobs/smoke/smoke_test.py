@@ -1,5 +1,7 @@
 import sys
-from pyspark.sql import SparkSession, functions as F
+
+from pyspark.sql import SparkSession
+from pyspark.sql import functions as F
 
 run_date, src, dst = sys.argv[1:4]
 spark = SparkSession.builder.appName("smoke-test").getOrCreate()

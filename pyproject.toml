@@ -1,0 +1,20 @@
+[project]
+name = "enterprise-lakehouse-platform"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"] # errors, unused code, import order, newer syntax, common bugs
+
+[tool.ruff.lint.isort]
+known-third-party = ["airflow"] # the package, not the folder airflow/ in this repo
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.8",
+]
