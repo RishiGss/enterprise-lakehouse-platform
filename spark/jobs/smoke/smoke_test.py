@@ -11,3 +11,4 @@ out = df.groupBy("city").agg(F.sum(F.col("amount").cast("double")).alias("total"
 out.write.mode("overwrite").parquet(f"{dst}/dt={run_date}/")
 
 print("ROWS_READ", df.count(), "ROWS_WRITTEN", spark.read.parquet(f"{dst}/dt={run_date}/").count())
+import json
