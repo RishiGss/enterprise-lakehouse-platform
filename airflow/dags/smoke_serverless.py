@@ -1,7 +1,8 @@
 import os
 from datetime import datetime, timedelta
-from airflow.sdk import dag  # Airflow 2: from airflow.decorators import dag
+
 from airflow.providers.google.cloud.operators.dataproc import DataprocCreateBatchOperator
+from airflow.sdk import dag  # Airflow 2: from airflow.decorators import dag
 
 PROJECT = "learning-dataeng-dev"
 REGION = os.environ["GCP_REGION"]
@@ -41,8 +42,13 @@ def smoke_serverless():
                     "ttl": {"seconds": 1800},
                 }
             },
-            "labels": {"env": "dev", "system": "platform", "purpose": "smoke-test",
-                       "managed-by": "airflow", "owner": "rishi"},
+            "labels": {
+                "env": "dev",
+                "system": "platform",
+                "purpose": "smoke-test",
+                "managed-by": "airflow",
+                "owner": "rishi",
+            },
         },
     )
 

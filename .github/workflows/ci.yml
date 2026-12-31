@@ -1,0 +1,14 @@
+# Runs the shared checks from the repo ci-workflows on every pull request into main
+name: ci
+
+on:
+  pull_request:
+    branches: [main] # the branch that the pull request goes into
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    # owner/repo/path to the shared file @ branch
+    uses: RishiGss/ci-workflows/.github/workflows/ci.yml@main
