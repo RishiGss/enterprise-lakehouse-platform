@@ -4,7 +4,6 @@
 # environment secrets — never committed
 .env
 .env.*
-!.env.example # negate the previous rule for .env* so that the example file is not ignored
 
 # local Airflow scratch
 airflow/logs/
