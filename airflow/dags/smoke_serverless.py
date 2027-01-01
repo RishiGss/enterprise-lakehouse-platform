@@ -34,7 +34,7 @@ def smoke_serverless():
                     f"gs://{PROJECT}-curated/smoke",
                 ],
             },
-            "runtime_config": {"version": "3.0"},
+            "runtime_config": {"version": "4.0"},
             "environment_config": {
                 "execution_config": {
                     "service_account": SA.format("dataproc-runtime-sa"),  # who runs it

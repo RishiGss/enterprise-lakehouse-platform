@@ -1,12 +1,12 @@
 [project]
 name = "enterprise-lakehouse-platform"
 version = "0.1.0"
-requires-python = ">=3.12,<3.13"
+requires-python = ">=3.13,<3.14" # same as Spark runtime 4.0
 dependencies = []
 
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py312" # the DAGs run in the Airflow image, which has Python 3.12
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"] # errors, unused code, import order, newer syntax, common bugs
@@ -16,5 +16,11 @@ known-third-party = ["airflow"] # the package, not the folder airflow/ in this r
 
 [dependency-groups]
 dev = [
+    "pyspark==4.2.0", # same as Spark runtime 4.0, which also has Python 3.13 and Java 25
+    "pytest>=8",
     "ruff>=0.17.8",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"] # tests/dags needs Airflow: run tests/dags/run.sh
+pythonpath = ["spark/jobs"]

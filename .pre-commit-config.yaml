@@ -1,0 +1,22 @@
+# Formats and checks your files on your laptop before every commit, so that CI has nothing to complain about.
+# Set up once:  uv tool install pre-commit   and then, inside this repo:  pre-commit install
+# If it corrects a file, the commit stops. Run "git add" and "git commit" again.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-json
+      - id: check-yaml
+        args: [--allow-multiple-documents]
+  - repo: local
+    hooks: # through uv, so that it is the same ruff version as in CI
+      - id: ruff-check
+        name: ruff check
+        entry: uv run ruff check --fix
+        language: system
+        types: [python]
+      - id: ruff-format
+        name: ruff format
+        entry: uv run ruff format
+        language: system
+        types: [python]
