@@ -34,7 +34,11 @@ def smoke_serverless():
                     f"gs://{PROJECT}-curated/smoke",
                 ],
             },
-            "runtime_config": {"version": "4.0"},
+            "runtime_config": {
+                "version": "4.0",
+                # 4.0 uses the Lakehouse catalog by default. This job has no tables, so it isn't needed
+                "properties": {"spark.sql.defaultCatalog": "spark_catalog"},
+                },
             "environment_config": {
                 "execution_config": {
                     "service_account": SA.format("dataproc-runtime-sa"),  # who runs it
