@@ -17,7 +17,7 @@ def run(spark: SparkSession, run_date: str, src: str, dst: str) -> None:
     df = spark.read.option("header", True).csv(f"{src}/dt={run_date}/")
     target = f"{dst}/dt={run_date}/"
     # overwrite: a second run of the same day replaces the result instead of adding to it
-    total_per_city(df).write.mode("append").parquet(target)
+    total_per_city(df).write.mode("overwrite").parquet(target)
 
     print("ROWS_READ", df.count(), "ROWS_WRITTEN", spark.read.parquet(target).count())
 
