@@ -1,0 +1,31 @@
+# Runs before every commit, only on the files that you commit.
+# If a tool corrects a file, the commit stops. Check it, then "git add" and commit again.
+# Keep the rev of ruff, sqlfluff and yamllint the same as in uv.lock.
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check # python: lint
+        args: [--fix]
+      - id: ruff-format # python: format
+
+  - repo: https://github.com/sqlfluff/sqlfluff
+    rev: 4.6.1
+    hooks:
+      - id: sqlfluff-fix # sql: lint and format
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: pretty-format-json # json: format
+        args: [--autofix, --no-sort-keys]
+      - id: trailing-whitespace # yaml: spaces at the end of a line
+        types: [yaml]
+      - id: end-of-file-fixer # yaml: empty line at the end of the file
+        types: [yaml]
+
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.38.0
+    hooks:
+      - id: yamllint # yaml: lint
+        args: [--strict]

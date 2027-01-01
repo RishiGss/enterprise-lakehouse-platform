@@ -1,0 +1,7 @@
+extends: default
+ignore-from-file: .gitignore # skips .venv
+rules:
+  line-length: disable # YAML has long comments
+  comments: {min-spaces-from-content: 1}
+  document-start: disable # "---" at the top is optional
+  truthy: {check-keys: false} # GitHub uses the word "on" as a key
