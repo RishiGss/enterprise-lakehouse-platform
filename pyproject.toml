@@ -16,11 +16,18 @@ known-third-party = ["airflow"] # the package, not the folder airflow/ in this r
 
 [dependency-groups]
 dev = [
+    "pre-commit>=4.7.0",
     "pyspark==4.2.0", # same as Spark runtime 4.0, which also has Python 3.13 and Java 25
     "pytest>=8",
     "ruff>=0.17.8",
+    "sqlfluff>=4.6.1",
+    "yamllint>=1.38.0",
 ]
 
 [tool.pytest.ini_options]
 testpaths = ["tests/unit"] # tests/dags needs Airflow: run tests/dags/run.sh
 pythonpath = ["spark/jobs"]
+
+[tool.sqlfluff.core]
+dialect = "bigquery"
+max_line_length = 100 # same as ruff

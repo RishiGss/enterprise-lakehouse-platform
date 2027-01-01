@@ -1,22 +1,31 @@
-# Formats and checks your files on your laptop before every commit, so that CI has nothing to complain about.
-# Set up once:  uv tool install pre-commit   and then, inside this repo:  pre-commit install
-# If it corrects a file, the commit stops. Run "git add" and "git commit" again.
+# Runs before every commit, only on the files that you commit.
+# If a tool corrects a file, the commit stops. Check it, then "git add" and commit again.
+# Keep the rev of ruff, sqlfluff and yamllint the same as in uv.lock.
 repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check # python: lint
+        args: [--fix]
+      - id: ruff-format # python: format
+
+  - repo: https://github.com/sqlfluff/sqlfluff
+    rev: 4.6.1
+    hooks:
+      - id: sqlfluff-fix # sql: lint and format
+
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
-      - id: check-json
-      - id: check-yaml
-        args: [--allow-multiple-documents]
-  - repo: local
-    hooks: # through uv, so that it is the same ruff version as in CI
-      - id: ruff-check
-        name: ruff check
-        entry: uv run ruff check --fix
-        language: system
-        types: [python]
-      - id: ruff-format
-        name: ruff format
-        entry: uv run ruff format
-        language: system
-        types: [python]
+      - id: pretty-format-json # json: format
+        args: [--autofix, --no-sort-keys]
+      - id: trailing-whitespace # yaml: spaces at the end of a line
+        types: [yaml]
+      - id: end-of-file-fixer # yaml: empty line at the end of the file
+        types: [yaml]
+
+  - repo: https://github.com/adrienverge/yamllint
+    rev: v1.38.0
+    hooks:
+      - id: yamllint # yaml: lint
+        args: [--strict]
